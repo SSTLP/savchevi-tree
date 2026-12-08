@@ -123,7 +123,6 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-forest selection:text-white">
 
-  <!-- Горен хедър -->
   <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -177,7 +176,6 @@
         </div>
       </div>
 
-      <!-- Търсене и филтри -->
       <div class="mt-4 pt-3 border-t border-stone-100 flex flex-col md:flex-row items-stretch md:items-center gap-3 no-print">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -233,7 +231,6 @@
     </div>
   </header>
 
-  <!-- Легенда -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
     <div class="bg-white rounded-2xl border border-stone-200/90 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div class="flex items-center gap-2 shrink-0">
@@ -278,10 +275,7 @@
     </div>
   </section>
 
-  <!-- Основно съдържание -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- ИЗГЛЕД 1: ИНТЕРАКТИВНО ДЪРВО -->
     <div id="view-tree" class="space-y-6">
       <div id="root-card-container" class="bg-goldBg/60 rounded-2xl border-2 border-amber-700/35 p-4 sm:p-6 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -296,7 +290,6 @@
       <div id="branches-container" class="space-y-5"></div>
     </div>
 
-    <!-- ИЗГЛЕД 2: ВИЗУАЛНА СХЕМА -->
     <div id="view-diagram" class="hidden">
       <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
         <div class="bg-parchmentDark/80 px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
@@ -318,10 +311,8 @@
         </div>
       </div>
     </div>
-
   </main>
 
-  <!-- Модален прозорец за личност -->
   <div id="person-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" onclick="closeModalOnBackdrop(event)">
     <div class="bg-white rounded-2xl max-w-lg w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-start justify-between gap-4">
@@ -381,7 +372,6 @@
     </div>
   </div>
 
-  <!-- Модален прозорец за въвеждане на ПИН код -->
   <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="closePinOnBackdrop(event)">
     <div class="bg-white rounded-2xl max-w-sm w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
@@ -422,7 +412,6 @@
     </div>
   </div>
 
-  <!-- Модален прозорец за добавяне, редакция и експорт в кода -->
   <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="closeEditorOnBackdrop(event)">
     <div class="bg-white rounded-2xl max-w-2xl w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
@@ -436,7 +425,6 @@
       </div>
 
       <div class="p-6 space-y-5 text-sm max-h-[80vh] overflow-y-auto">
-        <!-- Превключвател Добави / Редактирай -->
         <div class="inline-flex rounded-xl bg-parchmentDark p-1 border border-stone-200">
           <button id="tab-editor-add" type="button" onclick="setEditorMode('add')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white">
             + Добави нов човек
@@ -446,7 +434,6 @@
           </button>
         </div>
 
-        <!-- Форма за добавяне -->
         <div id="editor-add-panel" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -501,7 +488,6 @@
           </div>
         </div>
 
-        <!-- Форма за редакция -->
         <div id="editor-edit-panel" class="hidden space-y-4">
           <div>
             <label class="block text-xs font-semibold text-muted mb-1">Избери личност за редакция</label>
@@ -547,12 +533,11 @@
           </div>
         </div>
 
-        <!-- Блок за експорт на променения код -->
         <div class="pt-4 border-t border-stone-200 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">Готов код за запазване на промените</h3>
-              <p class="text-xs text-muted">Копирай <code class="bg-parchmentDark px-1 rounded">FAMILY_TREE_DATA</code> за поставяне в HTML файла или свали готов <code class="bg-parchmentDark px-1 rounded">.html</code> файл.</p>
+              <p class="text-xs text-muted">Промените се записват автоматично онлайн, а при желание можеш да копираш <code class="bg-parchmentDark px-1 rounded">FAMILY_TREE_DATA</code> или да свалиш <code class="bg-parchmentDark px-1 rounded">.html</code> резервно копие.</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="copyTreeDataCode()" class="px-3 py-1.5 rounded-lg bg-parchmentDark hover:bg-stone-200 text-xs font-semibold text-charcoal border border-stone-300 transition">
@@ -578,12 +563,11 @@
 
   <footer class="bg-white border-t border-stone-200 py-5 mt-8 text-center text-xs text-muted">
     <div class="max-w-7xl mx-auto px-4">
-      Интерактивно родословно дърво на <strong>фамилия САВЧЕВИ</strong> • Синхронизирано с актуалната SVG схема.
+      Интерактивно родословно дърво на <strong>фамилия САВЧЕВИ</strong> • Синхронизирано с Firebase и актуалната схема.
     </div>
   </footer>
 
   <script>
-    // Лесен семеен ПИН код за редакция (можете да го смените тук преди публикуване)
     const EDITOR_PIN_CODE = '1926';
     let isEditorUnlocked = false;
     let pendingEditorAction = { mode: 'add', personId: null };
@@ -601,7 +585,6 @@
       '7 деца': '7 деца'
     };
 
-    // Актуална структура от последния SVG (ствол + 7 клона, като Клон 1 е подреден: Таска -> Савчо Н. Савчев -> Светла -> Васил Н. Савчев)
     const FAMILY_TREE_DATA = {
       id: 'trunk-lautar',
       branchId: 'root',
@@ -677,7 +660,6 @@
                 }
               ],
               children: [
-                // 1. КЛОН НИКОЛА ВАСИЛЕВ САВЧЕВ (1870–1936)
                 {
                   id: 'c1-nikola-vasilev',
                   branchId: 'branch-1',
@@ -699,7 +681,6 @@
                     }
                   ],
                   children: [
-                    // 1.1 Таска
                     {
                       id: 'c1-1-taska',
                       branchId: 'branch-1',
@@ -782,7 +763,6 @@
                         }
                       ]
                     },
-                    // 1.2 Савчо Н. Савчев
                     {
                       id: 'c1-2-savcho-n',
                       branchId: 'branch-1',
@@ -891,7 +871,6 @@
                         }
                       ]
                     },
-                    // 1.3 Светла Савчева (Фратева)
                     {
                       id: 'c1-3-svetla-frateva',
                       branchId: 'branch-1',
@@ -1057,7 +1036,6 @@
                         }
                       ]
                     },
-                    // 1.4 Васил Н. Савчев
                     {
                       id: 'c1-4-vasil-n',
                       branchId: 'branch-1',
@@ -1229,8 +1207,6 @@
                     }
                   ]
                 },
-
-                // 2. КЛОН МАРИЯ (1875–1925) & ХРИСТО БАЛАБАНОВ (ЛОМ)
                 {
                   id: 'c2-mariya-balabanova',
                   branchId: 'branch-2',
@@ -1527,8 +1503,6 @@
                     }
                   ]
                 },
-
-                // 3. КЛОН ЕКАТЕРИНА & ЙОРДАН ЗАЙКОВ (ЛОМ)
                 {
                   id: 'c3-ekaterina-zaykova',
                   branchId: 'branch-3',
@@ -1858,8 +1832,6 @@
                     }
                   ]
                 },
-
-                // 4. КЛОН ГЕОРГИ САВЧЕВ ВАСИЛЕВ (1883–1949) & ДОРА
                 {
                   id: 'c4-georgi-savchev',
                   branchId: 'branch-4',
@@ -1881,8 +1853,6 @@
                     }
                   ]
                 },
-
-                // 5. КЛОН ВАСИЛ САВЧЕВ ВАСИЛЕВ (1885–1913) & ЖЕНИ
                 {
                   id: 'c5-vasil-savchev',
                   branchId: 'branch-5',
@@ -1904,8 +1874,6 @@
                     }
                   ]
                 },
-
-                // 6. КЛОН СЕВАСТИЦА САВЧЕВА (1885–1971) & ГЕОРГИ ДИМИТРОВ
                 {
                   id: 'c6-sevastitsa',
                   branchId: 'branch-6',
@@ -2235,8 +2203,6 @@
                     }
                   ]
                 },
-
-                // 7. КЛОН ТРИФОН САВЧЕВ ВАСИЛЕВ (1887–1976) & АНА
                 {
                   id: 'c7-trifon',
                   branchId: 'branch-7',
@@ -2926,7 +2892,6 @@
       }
     }
 
-    // --- Редактор и експорт в кода ---
     function populateEditorSelects(selectedPersonId = null) {
       const targetNodeSelect = document.getElementById('add-target-node');
       targetNodeSelect.innerHTML = TREE_NODES_LIST.map(n => {
@@ -3068,7 +3033,7 @@
       rebuildIndexes();
       renderAllTreeViews();
       populateEditorSelects(personObj.id);
-      document.getElementById('editor-feedback').textContent = `Добавено: "${name}". Можеш да копираш новия код от полето по-долу.`;
+      document.getElementById('editor-feedback').textContent = `Добавено: "${name}". Запазва се онлайн...`;
     }
 
     function loadPersonIntoEditForm(personId) {
@@ -3128,7 +3093,7 @@
       rebuildIndexes();
       renderAllTreeViews();
       populateEditorSelects(personId);
-      document.getElementById('editor-feedback').textContent = `Запазена редакция за "${name}". Новият код е готов по-долу.`;
+      document.getElementById('editor-feedback').textContent = `Запазена редакция за "${name}". Запазва се онлайн...`;
     }
 
     function getTreeDataSnippet() {
@@ -3165,10 +3130,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'rodoslovno-darvo-savchevi.html';
+      a.download = 'index.html';
       a.click();
       URL.revokeObjectURL(url);
-      document.getElementById('editor-feedback').textContent = 'Изтеглен е новият файл rodoslovno-darvo-savchevi.html.';
+      document.getElementById('editor-feedback').textContent = 'Изтеглен е новият файл index.html.';
     }
 
     document.addEventListener('keydown', (e) => {
@@ -3263,6 +3228,81 @@
     rebuildIndexes();
     renderAllTreeViews();
     updateCanvasTransform();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getDatabase, ref, get, set } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js';
+
+    const firebaseConfig = {
+      databaseURL: 'https://family-tree-67082-default-rtdb.europe-west1.firebasedatabase.app',
+      projectId: 'family-tree-67082'
+    };
+
+    const TREE_DB_PATH = 'savchevi_tree/data';
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+    const treeRef = ref(db, TREE_DB_PATH);
+
+    function replaceTreeContents(cloudTree) {
+      if (!cloudTree || typeof cloudTree !== 'object' || !cloudTree.primary) return;
+      Object.keys(FAMILY_TREE_DATA).forEach((k) => delete FAMILY_TREE_DATA[k]);
+      Object.assign(FAMILY_TREE_DATA, cloudTree);
+      rebuildIndexes();
+      renderAllTreeViews();
+      if (!document.getElementById('view-diagram')?.classList.contains('hidden')) {
+        renderVisualDiagram();
+      }
+    }
+
+    async function syncTreeFromCloud() {
+      try {
+        const snap = await get(treeRef);
+        if (snap.exists()) {
+          replaceTreeContents(snap.val());
+        } else {
+          await set(treeRef, JSON.parse(JSON.stringify(FAMILY_TREE_DATA)));
+        }
+      } catch (err) {
+        console.error('Грешка при четене от Firebase:', err);
+      }
+    }
+
+    async function saveTreeToCloud(feedbackMessage) {
+      const feedbackEl = document.getElementById('editor-feedback');
+      try {
+        await set(treeRef, JSON.parse(JSON.stringify(FAMILY_TREE_DATA)));
+        if (feedbackEl) {
+          feedbackEl.textContent = `${feedbackMessage} Записано онлайн за всички.`;
+        }
+      } catch (err) {
+        console.error('Грешка при запис във Firebase:', err);
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Не успя записът онлайн — провери интернет връзката и правилата на базата.';
+        }
+      }
+    }
+
+    const originalAdd = window.handleAddPerson;
+    window.handleAddPerson = function () {
+      const beforeCount = PEOPLE_INDEX.size;
+      originalAdd();
+      if (PEOPLE_INDEX.size > beforeCount) {
+        saveTreeToCloud('Добавено е в дървото.');
+      }
+    };
+
+    const originalSaveEdit = window.handleSaveEditPerson;
+    window.handleSaveEditPerson = function () {
+      const selectedId = document.getElementById('edit-person-select')?.value;
+      const editedName = document.getElementById('edit-name')?.value?.trim();
+      originalSaveEdit();
+      if (selectedId && editedName) {
+        saveTreeToCloud(`Промените за "${editedName}" са запазени.`);
+      }
+    };
+
+    syncTreeFromCloud();
   </script>
 </body>
 </html>
