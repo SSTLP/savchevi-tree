@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Родословно дърво на фамилия САВЧЕВИ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF8F5',
+            parchmentDark: '#F1ECE4',
+            forest: '#1E4620',
+            forestLight: '#2E6631',
+            leafBg: '#E6F4EA',
+            leafBorder: '#9BD3AB',
+            goldBg: '#FFFBEB',
+            goldBorder: '#D97706',
+            charcoal: '#1A1D1A',
+            muted: '#555B55',
+            familyBlue: '#1D4ED8',
+            familyPink: '#BE185D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1A1D1A;
+      font-family: 'Inter', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4BDB0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E4620;
+    }
+
+    .tree-branch-container {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .tree-branch-container {
+        padding-left: 2.25rem;
+      }
+    }
+    .tree-branch-container::before {
+      content: '';
+      position: absolute;
+      left: 0.65rem;
+      top: 0;
+      bottom: 1.25rem;
+      width: 2px;
+      background-color: #CBD5C8;
+    }
+    @media (min-width: 640px) {
+      .tree-branch-container::before {
+        left: 1rem;
+      }
+    }
+    .tree-node-row {
+      position: relative;
+    }
+    .tree-node-row::before {
+      content: '';
+      position: absolute;
+      left: -0.85rem;
+      top: 1.35rem;
+      width: 0.85rem;
+      height: 2px;
+      background-color: #CBD5C8;
+    }
+    @media (min-width: 640px) {
+      .tree-node-row::before {
+        left: -1.25rem;
+        width: 1.25rem;
+      }
+    }
+
+    #canvas-viewport {
+      background-image: radial-gradient(#D5CFC4 1px, transparent 1px);
+      background-size: 24px 24px;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas-viewport:active {
+      cursor: grabbing;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .tree-branch-container {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-forest selection:text-white">
+
+  <!-- Горен хедър -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-forest text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0c-3.5 0-6-2.5-6-6a6 6 0 0112 0c0 3.5-2.5 6-6 6zm0 0l-4 3m4-3l4 3" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-forest leading-tight">
+              Родословно дърво на фамилия САВЧЕВИ
+            </h1>
+            <p class="text-xs sm:text-sm text-muted">
+              Интерактивен архив • Ствол отдолу нагоре и 7 основни клона
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="requestEditorAccess('add')" class="px-3.5 py-2 rounded-xl bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+            <span id="editor-lock-badge">🔒</span>
+            <span>Добави / Редактирай</span>
+          </button>
+
+          <button id="btn-lock-editor" onclick="lockEditorSession()" class="hidden px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold transition" title="Заключи режима за редакция">
+            Заключи
+          </button>
+
+          <div class="inline-flex rounded-xl bg-parchmentDark p-1 border border-stone-200">
+            <button id="btn-view-tree" onclick="switchView('tree')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-forest text-white shadow-sm flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+              </svg>
+              Интерактивно дърво
+            </button>
+            <button id="btn-view-diagram" onclick="switchView('diagram')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-charcoal hover:text-forest flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+              </svg>
+              Визуална схема
+            </button>
+          </div>
+
+          <button onclick="window.print()" title="Принтирай или запази като PDF" class="px-3 py-2 rounded-xl bg-white hover:bg-parchmentDark border border-stone-300 text-charcoal text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="hidden sm:inline">Печат / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Търсене и филтри -->
+      <div class="mt-4 pt-3 border-t border-stone-100 flex flex-col md:flex-row items-stretch md:items-center gap-3 no-print">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Търсене по име, година или град (напр. Никола, Светла, Фратев, Лом, Вд, Соф, Плд, Бс)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-parchment border border-stone-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm transition"
+          />
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-charcoal text-xs font-bold px-1.5 py-0.5 rounded bg-stone-200">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="branch-filter" onchange="applyFilters()" class="px-3 py-2.5 rounded-xl bg-parchment border border-stone-300 text-sm font-medium text-charcoal focus:border-forest outline-none">
+            <option value="all">Всички клонове (7 основни)</option>
+            <option value="branch-1">1. Клон Никола Василев Савчев (1870–1936)</option>
+            <option value="branch-2">2. Клон Мария &amp; Христо Балабанов</option>
+            <option value="branch-3">3. Клон Екатерина &amp; Йордан Зайков</option>
+            <option value="branch-4">4. Клон Георги Савчев Василев</option>
+            <option value="branch-5">5. Клон Васил Савчев Василев</option>
+            <option value="branch-6">6. Клон Севастица Савчева</option>
+            <option value="branch-7">7. Клон Трифон Савчев Василев</option>
+          </select>
+
+          <select id="role-filter" onchange="applyFilters()" class="px-3 py-2.5 rounded-xl bg-parchment border border-stone-300 text-sm font-medium text-charcoal focus:border-forest outline-none">
+            <option value="all">Всички роли</option>
+            <option value="male-family">▲ Мъж от фамилията</option>
+            <option value="son-in-law">△ Зет във фамилията</option>
+            <option value="female-family">● Жена от фамилията</option>
+            <option value="daughter-in-law">○ Жена, омъжена за мъж от фамилията</option>
+            <option value="leaf">🌿 Най-младо поколение (листа)</option>
+          </select>
+
+          <div id="tree-expand-controls" class="flex items-center gap-1.5">
+            <button onclick="expandAllNodes()" class="px-3 py-2.5 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-semibold text-charcoal transition">
+              Разгъни всички
+            </button>
+            <button onclick="collapseAllNodes()" class="px-3 py-2.5 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-semibold text-charcoal transition">
+              Свий
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="search-status" class="hidden mt-2 text-xs text-forest font-medium flex items-center justify-between bg-leafBg/70 px-3 py-1.5 rounded-lg border border-leafBorder">
+        <span id="search-status-text"></span>
+        <button onclick="clearSearch()" class="underline hover:text-charcoal">Покажи всички</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Легенда -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="bg-white rounded-2xl border border-stone-200/90 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="font-serif text-lg font-bold text-forest">Легенда:</span>
+        <span class="text-xs text-muted">(кликнете върху всяко име за детайли)</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5" aria-hidden="true">
+            <svg class="w-4 h-4 text-familyBlue fill-current" viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18"/></svg>
+          </span>
+          <span><strong>мъж</strong> от фамилията</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5" aria-hidden="true">
+            <svg class="w-4 h-4 text-familyBlue stroke-current fill-white" stroke-width="2.2" viewBox="0 0 20 20"><polygon points="10,3 18,17 2,17"/></svg>
+          </span>
+          <span><strong>зет</strong> във фамилията</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5" aria-hidden="true">
+            <svg class="w-4 h-4 text-familyPink fill-current" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/></svg>
+          </span>
+          <span><strong>жена</strong> от фамилията</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5" aria-hidden="true">
+            <svg class="w-4 h-4 text-familyPink stroke-current fill-white" stroke-width="2.2" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></svg>
+          </span>
+          <span><strong>жена</strong>, омъжена за мъж от фамилията</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-leafBg border border-leafBorder text-forest text-xs font-semibold">
+            🌿 Листо
+          </span>
+          <span>най-младо поколение</span>
+        </div>
+        <div class="text-xs text-muted">
+          Кодове: <strong class="text-sky-700">Б-к</strong> Белоградчик • <strong class="text-sky-700">Бс</strong> Бургас • <strong class="text-sky-700">Лом</strong> Лом • <strong class="text-sky-700">Вд</strong> Видин • <strong class="text-sky-700">Соф / Сф</strong> София • <strong class="text-sky-700">Плд</strong> Пловдив
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основно съдържание -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ИЗГЛЕД 1: ИНТЕРАКТИВНО ДЪРВО -->
+    <div id="view-tree" class="space-y-6">
+      <div id="root-card-container" class="bg-goldBg/60 rounded-2xl border-2 border-amber-700/35 p-4 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+            Основен ствол (отдолу нагоре)
+          </span>
+          <span id="total-count-badge" class="text-xs font-medium text-muted"></span>
+        </div>
+        <div id="tree-root-render"></div>
+      </div>
+
+      <div id="branches-container" class="space-y-5"></div>
+    </div>
+
+    <!-- ИЗГЛЕД 2: ВИЗУАЛНА СХЕМА -->
+    <div id="view-diagram" class="hidden">
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="bg-parchmentDark/80 px-4 py-2.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm text-muted">
+            <span class="font-semibold text-charcoal">Навигация:</span> Влачете с мишката или пръст за преместване • Скрол или бутони за мащабиране
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="zoomCanvas(0.15)" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 hover:border-forest text-sm font-bold shadow-sm" title="Приближи">+</button>
+            <span id="zoom-level-label" class="text-xs font-mono font-semibold px-2 min-w-[3.5rem] text-center">65%</span>
+            <button onclick="zoomCanvas(-0.15)" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 hover:border-forest text-sm font-bold shadow-sm" title="Отдалечи">−</button>
+            <button onclick="resetCanvasView()" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold shadow-sm ml-1">Центрирай</button>
+          </div>
+        </div>
+
+        <div id="canvas-viewport" class="relative w-full h-[70vh] min-h-[520px] overflow-hidden select-none">
+          <div id="canvas-transform-layer" class="origin-top-left transition-transform duration-75 ease-out inline-block p-12">
+            <div id="diagram-render-root" class="flex flex-col items-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Модален прозорец за личност -->
+  <div id="person-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-start justify-between gap-4">
+        <div>
+          <div id="modal-branch-tag" class="text-xs font-semibold text-forest uppercase tracking-wider mb-1"></div>
+          <h2 id="modal-title" class="font-serif text-2xl font-bold text-charcoal leading-snug"></h2>
+          <p id="modal-dates" class="text-sm font-medium text-muted mt-0.5"></p>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-muted hover:text-charcoal font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm max-h-[75vh] overflow-y-auto">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-parchment border border-stone-200/80">
+          <div id="modal-symbol-icon" class="shrink-0"></div>
+          <div>
+            <div class="text-xs text-muted">Статус в родословието</div>
+            <div id="modal-role-text" class="font-semibold text-charcoal"></div>
+          </div>
+        </div>
+
+        <div id="modal-notes-box" class="hidden">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Бележки / Населено място</div>
+          <div id="modal-notes" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-charcoal font-medium"></div>
+        </div>
+
+        <div id="modal-spouses-box" class="hidden">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Брачен партньор</div>
+          <div id="modal-spouses" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="modal-parents-box" class="hidden">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Родители / Предходно поколение</div>
+          <div id="modal-parents" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="modal-children-box" class="hidden">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Деца / Потомци</div>
+          <div id="modal-children" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="bg-parchmentDark/60 px-6 py-3 border-t border-stone-200 flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-3">
+          <button id="modal-locate-btn" class="text-xs font-semibold text-forest hover:underline flex items-center gap-1">
+            <span>Намери в дървото</span> →
+          </button>
+          <button id="modal-edit-btn" class="text-xs font-semibold text-amber-800 hover:underline">
+            🔒 Редактирай
+          </button>
+        </div>
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forestLight transition">
+          Затвори
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модален прозорец за въвеждане на ПИН код -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="closePinOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-sm w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Защита на промените</span>
+          <h2 class="font-serif text-2xl font-bold text-charcoal">Въведи ПИН код</h2>
+        </div>
+        <button onclick="closePinModal()" class="w-8 h-8 rounded-full bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-muted hover:text-charcoal font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="handlePinSubmit(event)" class="p-6 space-y-4 text-sm">
+        <p class="text-xs text-muted leading-relaxed">
+          Въведете семейния ПИН код за редакция, за да избегнем случайни грешки.
+        </p>
+        <div>
+          <label for="pin-input" class="block text-xs font-semibold text-muted mb-1">ПИН код</label>
+          <input
+            id="pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-stone-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-base tracking-widest font-mono"
+          />
+        </div>
+        <p id="pin-error" class="text-xs font-semibold text-red-700 min-h-[1rem]"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-semibold text-charcoal transition">
+            Отказ
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-forest hover:bg-forestLight text-white text-xs font-semibold transition">
+            Отключи редактора
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модален прозорец за добавяне, редакция и експорт в кода -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="closeEditorOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-stone-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-parchment px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-forest">Редактор на родословието и кода</span>
+          <h2 id="editor-modal-title" class="font-serif text-2xl font-bold text-charcoal">Добавяне или редакция на име</h2>
+        </div>
+        <button onclick="closeEditorModal()" class="w-8 h-8 rounded-full bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-muted hover:text-charcoal font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm max-h-[80vh] overflow-y-auto">
+        <!-- Превключвател Добави / Редактирай -->
+        <div class="inline-flex rounded-xl bg-parchmentDark p-1 border border-stone-200">
+          <button id="tab-editor-add" type="button" onclick="setEditorMode('add')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white">
+            + Добави нов човек
+          </button>
+          <button id="tab-editor-edit" type="button" onclick="setEditorMode('edit')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-charcoal">
+            ✎ Редактирай съществуващ
+          </button>
+        </div>
+
+        <!-- Форма за добавяне -->
+        <div id="editor-add-panel" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Къде да се добави</label>
+              <select id="add-relation-type" onchange="toggleParentSelect()" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest">
+                <option value="child">Като дете / наследник към възел</option>
+                <option value="spouse">Като брачен партньор (+) към възел</option>
+              </select>
+            </div>
+            <div id="add-target-node-wrap">
+              <label class="block text-xs font-semibold text-muted mb-1">Избери родител / клон</label>
+              <select id="add-target-node" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Име и фамилия *</label>
+              <input id="add-name" type="text" placeholder="напр. Иван Савчев" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Години / Дати</label>
+              <input id="add-dates" type="text" placeholder="напр. 1920–1995 или поч. 1851" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Роля в легендата</label>
+              <select id="add-role" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest">
+                <option value="male-family">▲ Мъж от фамилията</option>
+                <option value="son-in-law">△ Зет във фамилията</option>
+                <option value="female-family">● Жена от фамилията</option>
+                <option value="daughter-in-law">○ Жена, омъжена за мъж от фамилията</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Град / Бележка</label>
+              <input id="add-notes" type="text" placeholder="напр. Лом, Соф, Плд, Бс, Вд..." class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer">
+            <input id="add-is-leaf" type="checkbox" class="rounded border-stone-300 text-forest focus:ring-forest" />
+            <span>Отбележи като листо (🌿 най-младо поколение)</span>
+          </label>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="handleAddPerson()" class="px-4 py-2 rounded-xl bg-forest hover:bg-forestLight text-white text-xs font-semibold transition">
+              + Добави в дървото
+            </button>
+          </div>
+        </div>
+
+        <!-- Форма за редакция -->
+        <div id="editor-edit-panel" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Избери личност за редакция</label>
+            <select id="edit-person-select" onchange="loadPersonIntoEditForm(this.value)" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest"></select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Име *</label>
+              <input id="edit-name" type="text" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Години / Дати</label>
+              <input id="edit-dates" type="text" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Роля в легендата</label>
+              <select id="edit-role" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest">
+                <option value="male-family">▲ Мъж от фамилията</option>
+                <option value="son-in-law">△ Зет във фамилията</option>
+                <option value="female-family">● Жена от фамилията</option>
+                <option value="daughter-in-law">○ Жена, омъжена за мъж от фамилията</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Град / Бележка</label>
+              <input id="edit-notes" type="text" class="w-full px-3 py-2 rounded-xl bg-parchment border border-stone-300 text-sm outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer">
+            <input id="edit-is-leaf" type="checkbox" class="rounded border-stone-300 text-forest focus:ring-forest" />
+            <span>Отбележи като листо (🌿 най-младо поколение)</span>
+          </label>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="handleSaveEditPerson()" class="px-4 py-2 rounded-xl bg-forest hover:bg-forestLight text-white text-xs font-semibold transition">
+              Запази промяната
+            </button>
+          </div>
+        </div>
+
+        <!-- Блок за експорт на променения код -->
+        <div class="pt-4 border-t border-stone-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">Готов код за запазване на промените</h3>
+              <p class="text-xs text-muted">Копирай <code class="bg-parchmentDark px-1 rounded">FAMILY_TREE_DATA</code> за поставяне в HTML файла или свали готов <code class="bg-parchmentDark px-1 rounded">.html</code> файл.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyTreeDataCode()" class="px-3 py-1.5 rounded-lg bg-parchmentDark hover:bg-stone-200 text-xs font-semibold text-charcoal border border-stone-300 transition">
+                Копирай JS кода
+              </button>
+              <button type="button" onclick="downloadUpdatedHTML()" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition">
+                Свали нов .html
+              </button>
+            </div>
+          </div>
+          <textarea id="code-export-area" rows="5" readonly class="w-full p-3 rounded-xl bg-stone-900 text-amber-100 font-mono text-xs outline-none"></textarea>
+          <p id="editor-feedback" class="text-xs font-semibold text-forest min-h-[1rem]"></p>
+        </div>
+      </div>
+
+      <div class="bg-parchmentDark/60 px-6 py-3 border-t border-stone-200 flex justify-end">
+        <button onclick="closeEditorModal()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forestLight transition">
+          Затвори редактора
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-stone-200 py-5 mt-8 text-center text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-4">
+      Интерактивно родословно дърво на <strong>фамилия САВЧЕВИ</strong> • Синхронизирано с актуалната SVG схема.
+    </div>
+  </footer>
+
+  <script>
+    // Лесен семеен ПИН код за редакция (можете да го смените тук преди публикуване)
+    const EDITOR_PIN_CODE = '1926';
+    let isEditorUnlocked = false;
+    let pendingEditorAction = { mode: 'add', personId: null };
+
+    const NOTE_GLOSSARY = {
+      'Б-к': 'Б-к (Белоградчик)',
+      'Бс': 'Бс (Бургас)',
+      'Лом': 'Лом',
+      'Вд': 'Вд (Видин)',
+      'Соф': 'Соф (София)',
+      'Сф': 'Сф (София)',
+      'Плд': 'Плд (Пловдив)',
+      'поч. 1851': 'Починал 1851 г.',
+      'Родоначалници': 'Родоначалници',
+      '7 деца': '7 деца'
+    };
+
+    // Актуална структура от последния SVG (ствол + 7 клона, като Клон 1 е подреден: Таска -> Савчо Н. Савчев -> Светла -> Васил Н. Савчев)
+    const FAMILY_TREE_DATA = {
+      id: 'trunk-lautar',
+      branchId: 'root',
+      branchName: 'Основен ствол',
+      isGold: true,
+      primary: {
+        id: 'p-lautar-georgi',
+        name: 'Лаутар Георги',
+        dates: 'поч. 1851',
+        role: 'male-family',
+        notes: 'Родоначалници',
+      },
+      spouses: [
+        {
+          id: 'p-guna',
+          name: 'Гуна',
+          dates: '',
+          role: 'daughter-in-law',
+          notes: 'Родоначалници',
+        }
+      ],
+      relativesAtNode: [
+        {
+          id: 'p-lila-georgiev',
+          name: 'Лила Георгиев',
+          dates: '',
+          role: 'male-family',
+          notes: 'Отбелязан по ствола над родоначалниците',
+        }
+      ],
+      children: [
+        {
+          id: 'trunk-vasil-lautarski',
+          branchId: 'root',
+          branchName: 'Основен ствол',
+          isGold: true,
+          primary: {
+            id: 'p-vasil-georgiev-lautarski',
+            name: 'Васил Георгиев Лаутарски',
+            dates: '',
+            role: 'male-family',
+            notes: '',
+          },
+          spouses: [
+            {
+              id: 'p-tsanka',
+              name: 'Цанка',
+              dates: '',
+              role: 'daughter-in-law',
+              notes: '',
+            }
+          ],
+          children: [
+            {
+              id: 'trunk-savcho-vasilev',
+              branchId: 'root',
+              branchName: 'Основен ствол',
+              isGold: true,
+              primary: {
+                id: 'p-savcho-vasilev-georgiev',
+                name: 'Савчо Василев Георгиев',
+                dates: '1846–1895',
+                role: 'male-family',
+                notes: '7 деца',
+              },
+              spouses: [
+                {
+                  id: 'p-tasa',
+                  name: 'Таса',
+                  dates: '',
+                  role: 'daughter-in-law',
+                  notes: '7 деца',
+                }
+              ],
+              children: [
+                // 1. КЛОН НИКОЛА ВАСИЛЕВ САВЧЕВ (1870–1936)
+                {
+                  id: 'c1-nikola-vasilev',
+                  branchId: 'branch-1',
+                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                  primary: {
+                    id: 'p-nikola-vasilev-savchev',
+                    name: 'Никола Василев Савчев',
+                    dates: '1870–1936',
+                    role: 'male-family',
+                    notes: '',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-ekaterina-tinka',
+                      name: 'Екатерина (Тинка)',
+                      dates: '',
+                      role: 'daughter-in-law',
+                      notes: '',
+                    }
+                  ],
+                  children: [
+                    // 1.1 Таска
+                    {
+                      id: 'c1-1-taska',
+                      branchId: 'branch-1',
+                      branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                      primary: {
+                        id: 'p-taska',
+                        name: 'Таска',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-stancho-vlashev',
+                          name: 'Станчо Влашев',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c1-1-1-velichka',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-velichka',
+                            name: 'Величка',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-tseno-lazarov',
+                              name: 'Цено Лазаров',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c1-1-1-1-desislava',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-desislava-1',
+                                name: 'Десислава',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-denyo-bs',
+                                  name: 'Деньо',
+                                  dates: '',
+                                  role: 'son-in-law',
+                                  notes: 'Бс',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-kancho-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-kancho-1',
+                                    name: 'Кънчо',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    // 1.2 Савчо Н. Савчев
+                    {
+                      id: 'c1-2-savcho-n',
+                      branchId: 'branch-1',
+                      branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                      primary: {
+                        id: 'p-savcho-n-savchev-vd',
+                        name: 'Савчо Н. Савчев',
+                        dates: '',
+                        role: 'male-family',
+                        notes: 'Вд',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-draga-sof',
+                          name: 'Драга',
+                          dates: '',
+                          role: 'daughter-in-law',
+                          notes: 'Соф',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'leaf-dolya',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          isLeaf: true,
+                          primary: {
+                            id: 'p-dolya',
+                            name: 'Доля',
+                            dates: '',
+                            role: 'female-family',
+                            notes: 'Листо',
+                          }
+                        },
+                        {
+                          id: 'c1-2-2-nikola-s',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-nikola-s-savchev-1',
+                            name: 'Никола С. Савчев',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-lyudmila-angelova',
+                              name: 'Людмила Ангелова',
+                              dates: '',
+                              role: 'female-family',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c1-2-2-1-savcho-sof',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-savcho-n-savchev-sof',
+                                name: 'Савчо Н. Савчев',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Соф',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-iliyana-sof',
+                                  name: 'Илияна',
+                                  dates: '',
+                                  role: 'daughter-in-law',
+                                  notes: 'Соф',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-nikola-s-2',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-nikola-s-savchev-2',
+                                    name: 'Никола С. Савчев',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-ivan-s-2',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-ivan-s-savchev-2',
+                                    name: 'Иван С. Савчев',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    // 1.3 Светла Савчева (Фратева)
+                    {
+                      id: 'c1-3-svetla-frateva',
+                      branchId: 'branch-1',
+                      branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                      primary: {
+                        id: 'p-svetla-frateva',
+                        name: 'Светла Савчева (Фратева)',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-ivan-fratev-pld',
+                          name: 'Иван Фратев',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: 'Плд',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c1-3-1-fratko',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-fratko-fratev-1',
+                            name: 'Фратко Фратев',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-elena-1',
+                              name: 'Елена',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-svetla-1',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-svetla-1',
+                                name: 'Светла',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-ina-1',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-ina-1',
+                                name: 'Ина',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c1-3-2-lyubozar',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-lyubozar-fratev-1',
+                            name: 'Любозар Фратев',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-olya-1',
+                              name: 'Оля',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c1-3-2-1-ivan-fratev',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-ivan-fratev-2',
+                                name: 'Иван Фратев',
+                                dates: '',
+                                role: 'male-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-katya-2',
+                                  name: 'Катя',
+                                  dates: '',
+                                  role: 'daughter-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-sin-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-sin-1',
+                                    name: 'син',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-dashterya-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-dashterya-1',
+                                    name: 'дъщеря',
+                                    dates: '',
+                                    role: 'female-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              id: 'c1-3-2-2-ana',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-ana-1',
+                                name: 'Ана',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-krasimir-1',
+                                  name: 'Красимир',
+                                  dates: '',
+                                  role: 'son-in-law',
+                                  notes: '',
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    // 1.4 Васил Н. Савчев
+                    {
+                      id: 'c1-4-vasil-n',
+                      branchId: 'branch-1',
+                      branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                      primary: {
+                        id: 'p-vasil-n-savchev-1',
+                        name: 'Васил Н. Савчев',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-petrana-penka',
+                          name: 'Петрана (Пенка)',
+                          dates: '',
+                          role: 'daughter-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c1-4-1-nikola-savchev',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-nikola-savchev-1',
+                            name: 'Никола Савчев',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-tsvetanka-tsetsa',
+                              name: 'Цветанка (Цеца)',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-vesela-1',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-vesela-1',
+                                name: 'Весела',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-diana-1',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-diana-1',
+                                name: 'Диана',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c1-4-2-ekaterina-savcheva',
+                          branchId: 'branch-1',
+                          branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                          primary: {
+                            id: 'p-ekaterina-savcheva-1',
+                            name: 'Екатерина Савчева',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-boris-tsvetkov',
+                              name: 'Борис Цветков',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c1-4-2-1-petrana',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-petrana-1',
+                                name: 'Петрана',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-vasil-1',
+                                  name: 'Васил',
+                                  dates: '',
+                                  role: 'son-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-boris-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-boris-1',
+                                    name: 'Борис',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-andrey-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-andrey-1',
+                                    name: 'Андрей',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-katya-1',
+                                  branchId: 'branch-1',
+                                  branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-katya-1',
+                                    name: 'Катя',
+                                    dates: '',
+                                    role: 'female-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              id: 'c1-4-2-2-lidiya',
+                              branchId: 'branch-1',
+                              branchName: '1. Клон Никола Василев Савчев (1870–1936)',
+                              primary: {
+                                id: 'p-lidiya-1',
+                                name: 'Лидия',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+
+                // 2. КЛОН МАРИЯ (1875–1925) & ХРИСТО БАЛАБАНОВ (ЛОМ)
+                {
+                  id: 'c2-mariya-balabanova',
+                  branchId: 'branch-2',
+                  branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                  primary: {
+                    id: 'p-mariya-1875',
+                    name: 'Мария',
+                    dates: '1875–1925',
+                    role: 'female-family',
+                    notes: 'Лом',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-hristo-balabanov',
+                      name: 'Христо Балабанов',
+                      dates: '',
+                      role: 'son-in-law',
+                      notes: 'Лом',
+                    }
+                  ],
+                  children: [
+                    {
+                      id: 'c2-1-tsvetko',
+                      branchId: 'branch-2',
+                      branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                      primary: {
+                        id: 'p-tsvetko-2',
+                        name: 'Цветко',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      }
+                    },
+                    {
+                      id: 'c2-2-ekaterina-angelova',
+                      branchId: 'branch-2',
+                      branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                      primary: {
+                        id: 'p-ekaterina-tinka-2',
+                        name: 'Екатерина (Тинка)',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-ivan-angelov-2',
+                          name: 'Иван Ангелов',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c2-2-1-dimitar-angelov',
+                          branchId: 'branch-2',
+                          branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                          primary: {
+                            id: 'p-dimitar-iv-angelov-2',
+                            name: 'Димитър Ив. Ангелов',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-lili-2',
+                              name: 'Лили',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-evgeni-2',
+                              branchId: 'branch-2',
+                              branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-evgeni-2',
+                                name: 'Евгени',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c2-2-2-angelina',
+                          branchId: 'branch-2',
+                          branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                          primary: {
+                            id: 'p-angelina-angelova',
+                            name: 'Ангелина Ангелова',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-iliya-koev-2',
+                              name: 'Илия Коев',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c2-2-2-1-viktoriya',
+                              branchId: 'branch-2',
+                              branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                              primary: {
+                                id: 'p-viktoriya-2',
+                                name: 'Виктория',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-petko-razsukanov-2',
+                                  name: 'Петко Разсуканов',
+                                  dates: '',
+                                  role: 'son-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-iliyana-2',
+                                  branchId: 'branch-2',
+                                  branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-iliyana-2',
+                                    name: 'Илияна',
+                                    dates: '',
+                                    role: 'female-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: 'c2-3-sofiya-urzakova',
+                      branchId: 'branch-2',
+                      branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                      primary: {
+                        id: 'p-sofiya-2',
+                        name: 'София',
+                        dates: '',
+                        role: 'female-family',
+                        notes: 'Деца: Димитър, Стефан, Цветанка',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-asen-urzakov',
+                          name: 'Асен Урзаков',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c2-3-1-dimitar-urzakov',
+                          branchId: 'branch-2',
+                          branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                          primary: {
+                            id: 'p-dimitar-urzakov',
+                            name: 'Димитър Урзаков',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-mariya-urzakova',
+                              name: 'Мария',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c2-3-1-1-linka',
+                              branchId: 'branch-2',
+                              branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                              primary: {
+                                id: 'p-linka-2',
+                                name: 'Линка',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-saprug-linka',
+                                  name: 'съпруг',
+                                  dates: '',
+                                  role: 'son-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-alen',
+                                  branchId: 'branch-2',
+                                  branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-alen',
+                                    name: 'Ален',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-toni',
+                                  branchId: 'branch-2',
+                                  branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-toni',
+                                    name: 'Тони',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c2-3-2-stefan',
+                          branchId: 'branch-2',
+                          branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                          primary: {
+                            id: 'p-stefan-urzakov',
+                            name: 'Стефан',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          }
+                        },
+                        {
+                          id: 'c2-3-3-tsvetanka-urzakova',
+                          branchId: 'branch-2',
+                          branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                          primary: {
+                            id: 'p-tsvetanka-urzakova',
+                            name: 'Цветанка Урзакова',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-robert-kyurkchiev',
+                              name: 'Роберт Кюркчиев',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-nedko-kyurkchiev',
+                              branchId: 'branch-2',
+                              branchName: '2. Клон Мария (1875–1925) & Христо Балабанов',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-nedko-kyurkchiev',
+                                name: 'Недко Кюркчиев',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+
+                // 3. КЛОН ЕКАТЕРИНА & ЙОРДАН ЗАЙКОВ (ЛОМ)
+                {
+                  id: 'c3-ekaterina-zaykova',
+                  branchId: 'branch-3',
+                  branchName: '3. Клон Екатерина & Йордан Зайков',
+                  primary: {
+                    id: 'p-ekaterina-zaykova',
+                    name: 'Екатерина',
+                    dates: '',
+                    role: 'female-family',
+                    notes: 'Лом • Деца: Лазар, Цветанка, Мария, Евгени',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-yordan-zaykov-lom',
+                      name: 'Йордан Зайков',
+                      dates: '',
+                      role: 'son-in-law',
+                      notes: 'Лом',
+                    }
+                  ],
+                  children: [
+                    {
+                      id: 'c3-1-lazar-zaykov',
+                      branchId: 'branch-3',
+                      branchName: '3. Клон Екатерина & Йордан Зайков',
+                      primary: {
+                        id: 'p-lazar-zaykov-3',
+                        name: 'Лазар Зайков',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-slavka-3',
+                          name: 'Славка',
+                          dates: '',
+                          role: 'daughter-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c3-1-1-vili',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          primary: {
+                            id: 'p-vili-3',
+                            name: 'Вили',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          }
+                        },
+                        {
+                          id: 'c3-1-2-ivan',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          primary: {
+                            id: 'p-ivan-3',
+                            name: 'Иван',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          children: [
+                            {
+                              id: 'leaf-svetla-3',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-svetla-3',
+                                name: 'Светла',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-plamen-3',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-plamen-3',
+                                name: 'Пламен',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: 'c3-2-tsvetanka-zaykova',
+                      branchId: 'branch-3',
+                      branchName: '3. Клон Екатерина & Йордан Зайков',
+                      primary: {
+                        id: 'p-tsvetanka-zaykova-3',
+                        name: 'Цветанка Зайкова',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-nikola-savov-3',
+                          name: 'Никола Савов',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c3-2-1-venka',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          primary: {
+                            id: 'p-venka-3',
+                            name: 'Венка',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          }
+                        },
+                        {
+                          id: 'c3-2-2-stefka',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          primary: {
+                            id: 'p-stefka-3',
+                            name: 'Стефка',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-todor-parvanov',
+                              name: 'Тодор Първанов',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c3-2-2-1-yan',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              primary: {
+                                id: 'p-yan-3',
+                                name: 'Ян',
+                                dates: '',
+                                role: 'male-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-stanka-3',
+                                  name: 'Станка',
+                                  dates: '',
+                                  role: 'daughter-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-sofiya-3',
+                                  branchId: 'branch-3',
+                                  branchName: '3. Клон Екатерина & Йордан Зайков',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-sofiya-3',
+                                    name: 'София',
+                                    dates: '',
+                                    role: 'female-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              id: 'c3-2-2-2-nikolay',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              primary: {
+                                id: 'p-nikolay-3',
+                                name: 'Николай',
+                                dates: '',
+                                role: 'male-family',
+                                notes: '',
+                              },
+                              spouses: [
+                                {
+                                  id: 'p-diana-3',
+                                  name: 'Диана',
+                                  dates: '',
+                                  role: 'daughter-in-law',
+                                  notes: '',
+                                }
+                              ],
+                              children: [
+                                {
+                                  id: 'leaf-pavel-3',
+                                  branchId: 'branch-3',
+                                  branchName: '3. Клон Екатерина & Йордан Зайков',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-pavel-3',
+                                    name: 'Павел',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: 'c3-3-mariya-zaykova',
+                      branchId: 'branch-3',
+                      branchName: '3. Клон Екатерина & Йордан Зайков',
+                      primary: {
+                        id: 'p-mariya-zaykova-3',
+                        name: 'Мария Зайкова',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-ivan-momchev-3',
+                          name: 'Иван Момчев',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'leaf-petar-3',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          isLeaf: true,
+                          primary: {
+                            id: 'p-petar-3',
+                            name: 'Петър',
+                            dates: '',
+                            role: 'male-family',
+                            notes: 'Листо',
+                          }
+                        },
+                        {
+                          id: 'leaf-deni-3',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          isLeaf: true,
+                          primary: {
+                            id: 'p-deni-3',
+                            name: 'Дени',
+                            dates: '',
+                            role: 'male-family',
+                            notes: 'Листо',
+                          }
+                        },
+                        {
+                          id: 'c3-3-3-todor',
+                          branchId: 'branch-3',
+                          branchName: '3. Клон Екатерина & Йордан Зайков',
+                          primary: {
+                            id: 'p-todor-3',
+                            name: 'Тодор',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          children: [
+                            {
+                              id: 'leaf-mariya-3',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-mariya-3',
+                                name: 'Мария',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-veneta-3',
+                              branchId: 'branch-3',
+                              branchName: '3. Клон Екатерина & Йордан Зайков',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-veneta-3',
+                                name: 'Венета',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: 'c3-4-evgeni-zaykov',
+                      branchId: 'branch-3',
+                      branchName: '3. Клон Екатерина & Йордан Зайков',
+                      primary: {
+                        id: 'p-evgeni-zaykov-3',
+                        name: 'Евгени Зайков',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      }
+                    }
+                  ]
+                },
+
+                // 4. КЛОН ГЕОРГИ САВЧЕВ ВАСИЛЕВ (1883–1949) & ДОРА
+                {
+                  id: 'c4-georgi-savchev',
+                  branchId: 'branch-4',
+                  branchName: '4. Клон Георги Савчев Василев (1883–1949)',
+                  primary: {
+                    id: 'p-georgi-savchev-vasilev-4',
+                    name: 'Георги Савчев Василев',
+                    dates: '1883–1949',
+                    role: 'male-family',
+                    notes: '',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-dora-4',
+                      name: 'Дора',
+                      dates: '',
+                      role: 'daughter-in-law',
+                      notes: '',
+                    }
+                  ]
+                },
+
+                // 5. КЛОН ВАСИЛ САВЧЕВ ВАСИЛЕВ (1885–1913) & ЖЕНИ
+                {
+                  id: 'c5-vasil-savchev',
+                  branchId: 'branch-5',
+                  branchName: '5. Клон Васил Савчев Василев (1885–1913)',
+                  primary: {
+                    id: 'p-vasil-savchev-vasilev-5',
+                    name: 'Васил Савчев Василев',
+                    dates: '1885–1913',
+                    role: 'male-family',
+                    notes: '',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-zheni-5',
+                      name: 'Жени',
+                      dates: '',
+                      role: 'daughter-in-law',
+                      notes: '',
+                    }
+                  ]
+                },
+
+                // 6. КЛОН СЕВАСТИЦА САВЧЕВА (1885–1971) & ГЕОРГИ ДИМИТРОВ
+                {
+                  id: 'c6-sevastitsa',
+                  branchId: 'branch-6',
+                  branchName: '6. Клон Севастица Савчева (1885–1971)',
+                  primary: {
+                    id: 'p-sevastitsa-savcheva',
+                    name: 'Севастица Савчева',
+                    dates: '1885–1971',
+                    role: 'female-family',
+                    notes: 'Деца: Екатерина, Димитър и Светослав',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-georgi-dimitrov-6',
+                      name: 'Георги Димитров',
+                      dates: '',
+                      role: 'son-in-law',
+                      notes: '',
+                    }
+                  ],
+                  children: [
+                    {
+                      id: 'c6-1-ekaterina-markovska',
+                      branchId: 'branch-6',
+                      branchName: '6. Клон Севастица Савчева (1885–1971)',
+                      primary: {
+                        id: 'p-ekaterina-6',
+                        name: 'Екатерина',
+                        dates: '',
+                        role: 'female-family',
+                        notes: 'Деца: Никола и Здравка',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-todor-markovski-6',
+                          name: 'Тодор Марковски',
+                          dates: '',
+                          role: 'son-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c6-1-1-nikola',
+                          branchId: 'branch-6',
+                          branchName: '6. Клон Севастица Савчева (1885–1971)',
+                          primary: {
+                            id: 'p-nikola-6',
+                            name: 'Никола',
+                            dates: '',
+                            role: 'male-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-natasha-6',
+                              name: 'Наташа',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-todor-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-todor-6',
+                                name: 'Тодор',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-lyudmila-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-lyudmila-6',
+                                name: 'Людмила',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-krasimir-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-krasimir-6',
+                                name: 'Красимир',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c6-1-2-zdravka',
+                          branchId: 'branch-6',
+                          branchName: '6. Клон Севастица Савчева (1885–1971)',
+                          primary: {
+                            id: 'p-zdravka-6',
+                            name: 'Здравка',
+                            dates: '',
+                            role: 'female-family',
+                            notes: '',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-todor-kantardzhiev-6',
+                              name: 'Тодор Кантарджиев',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c6-1-2-1-ani',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              primary: {
+                                id: 'p-ani-6',
+                                name: 'Ани',
+                                dates: '',
+                                role: 'female-family',
+                                notes: '',
+                              },
+                              children: [
+                                {
+                                  id: 'leaf-aleksandar-6',
+                                  branchId: 'branch-6',
+                                  branchName: '6. Клон Севастица Савчева (1885–1971)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-aleksandar-6',
+                                    name: 'Александър',
+                                    dates: '',
+                                    role: 'male-family',
+                                    notes: 'Листо',
+                                  }
+                                },
+                                {
+                                  id: 'leaf-katya-6',
+                                  branchId: 'branch-6',
+                                  branchName: '6. Клон Севастица Савчева (1885–1971)',
+                                  isLeaf: true,
+                                  primary: {
+                                    id: 'p-katya-6',
+                                    name: 'Катя',
+                                    dates: '',
+                                    role: 'female-family',
+                                    notes: 'Листо',
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      id: 'c6-2-dimitar',
+                      branchId: 'branch-6',
+                      branchName: '6. Клон Севастица Савчева (1885–1971)',
+                      primary: {
+                        id: 'p-dimitar-6',
+                        name: 'Димитър',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      }
+                    },
+                    {
+                      id: 'c6-3-svetoslav',
+                      branchId: 'branch-6',
+                      branchName: '6. Клон Севастица Савчева (1885–1971)',
+                      primary: {
+                        id: 'p-svetoslav-6',
+                        name: 'Светослав',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-tsvetanka-6',
+                          name: 'Цветанка',
+                          dates: '',
+                          role: 'daughter-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c6-3-1-georgi',
+                          branchId: 'branch-6',
+                          branchName: '6. Клон Севастица Савчева (1885–1971)',
+                          primary: {
+                            id: 'p-georgi-6',
+                            name: 'Георги',
+                            dates: '',
+                            role: 'male-family',
+                            notes: 'Деца: Димитър и Светослава',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-tsanka-6',
+                              name: 'Цанка',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'c6-3-1-1-dimitar',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              primary: {
+                                id: 'p-dimitar-6-sub',
+                                name: 'Димитър',
+                                dates: '',
+                                role: 'male-family',
+                                notes: '',
+                              }
+                            },
+                            {
+                              id: 'leaf-georgi-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-georgi-6-sub',
+                                name: 'Георги',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-svetoslava-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-svetoslava-6',
+                                name: 'Светослава',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          id: 'c6-3-2-margarita',
+                          branchId: 'branch-6',
+                          branchName: '6. Клон Севастица Савчева (1885–1971)',
+                          primary: {
+                            id: 'p-margarita-6',
+                            name: 'Маргарита',
+                            dates: '',
+                            role: 'female-family',
+                            notes: 'Деца: Орлин, Елена, Боряна',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-krasimir-6-inlaw',
+                              name: 'Красимир',
+                              dates: '',
+                              role: 'son-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-orlin-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-orlin-6',
+                                name: 'Орлин',
+                                dates: '',
+                                role: 'male-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-elena-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-elena-6',
+                                name: 'Елена',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-boryana-6',
+                              branchId: 'branch-6',
+                              branchName: '6. Клон Севастица Савчева (1885–1971)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-boryana-6',
+                                name: 'Боряна',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+
+                // 7. КЛОН ТРИФОН САВЧЕВ ВАСИЛЕВ (1887–1976) & АНА
+                {
+                  id: 'c7-trifon',
+                  branchId: 'branch-7',
+                  branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                  primary: {
+                    id: 'p-trifon-savchev-vasilev-7',
+                    name: 'Трифон Савчев Василев',
+                    dates: '1887–1976',
+                    role: 'male-family',
+                    notes: '',
+                  },
+                  spouses: [
+                    {
+                      id: 'p-ana-7',
+                      name: 'Ана',
+                      dates: '',
+                      role: 'daughter-in-law',
+                      notes: '',
+                    }
+                  ],
+                  children: [
+                    {
+                      id: 'c7-1-snezhinka',
+                      branchId: 'branch-7',
+                      branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                      primary: {
+                        id: 'p-snezhinka-7',
+                        name: 'Снежинка',
+                        dates: '',
+                        role: 'female-family',
+                        notes: '',
+                      }
+                    },
+                    {
+                      id: 'c7-2-nikola-trifon',
+                      branchId: 'branch-7',
+                      branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                      primary: {
+                        id: 'p-nikola-trifon-savchev',
+                        name: 'Никола Трифон Савчев',
+                        dates: '',
+                        role: 'male-family',
+                        notes: '',
+                      },
+                      spouses: [
+                        {
+                          id: 'p-svetla-tabakova',
+                          name: 'Светла Табакова',
+                          dates: '',
+                          role: 'daughter-in-law',
+                          notes: '',
+                        }
+                      ],
+                      children: [
+                        {
+                          id: 'c7-2-1-rumen',
+                          branchId: 'branch-7',
+                          branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                          primary: {
+                            id: 'p-rumen-7',
+                            name: 'Румен',
+                            dates: '',
+                            role: 'male-family',
+                            notes: 'Деца: Гая и Ния',
+                          },
+                          spouses: [
+                            {
+                              id: 'p-petya-7',
+                              name: 'Петя',
+                              dates: '',
+                              role: 'daughter-in-law',
+                              notes: '',
+                            }
+                          ],
+                          children: [
+                            {
+                              id: 'leaf-gaya-7',
+                              branchId: 'branch-7',
+                              branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-gaya-7',
+                                name: 'Гая',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            },
+                            {
+                              id: 'leaf-niya-7',
+                              branchId: 'branch-7',
+                              branchName: '7. Клон Трифон Савчев Василев (1887–1976)',
+                              isLeaf: true,
+                              primary: {
+                                id: 'p-niya-7',
+                                name: 'Ния',
+                                dates: '',
+                                role: 'female-family',
+                                notes: 'Листо',
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const PEOPLE_INDEX = new Map();
+    const TREE_NODES_LIST = [];
+
+    function rebuildIndexes() {
+      PEOPLE_INDEX.clear();
+      TREE_NODES_LIST.length = 0;
+
+      function indexTree(node, parentCouple = null) {
+        TREE_NODES_LIST.push(node);
+
+        const registerPerson = (personObj, isSpouse = false, isRelative = false) => {
+          if (!personObj) return;
+          PEOPLE_INDEX.set(personObj.id, {
+            ...personObj,
+            nodeId: node.id,
+            branchId: node.branchId,
+            branchName: node.branchName,
+            isLeaf: Boolean(personObj.isLeaf || (node.isLeaf && !isSpouse)),
+            spouses: isSpouse
+              ? [node.primary, ...(node.spouses || []).filter(s => s.id !== personObj.id)]
+              : (node.spouses || []),
+            parents: parentCouple
+              ? [parentCouple.primary, ...(parentCouple.spouses || [])].filter(Boolean)
+              : [],
+            children: isRelative
+              ? []
+              : (node.children || []).map(c => c.primary).filter(Boolean),
+          });
+        };
+
+        registerPerson(node.primary, false, false);
+        (node.spouses || []).forEach(sp => registerPerson(sp, true, false));
+        (node.relativesAtNode || []).forEach(rel => registerPerson(rel, false, true));
+        (node.children || []).forEach(child => indexTree(child, node));
+      }
+
+      indexTree(FAMILY_TREE_DATA);
+      updateCodeExportArea();
+    }
+
+    function updateEditorLockUI() {
+      const badge = document.getElementById('editor-lock-badge');
+      const lockBtn = document.getElementById('btn-lock-editor');
+      const modalEditBtn = document.getElementById('modal-edit-btn');
+
+      if (isEditorUnlocked) {
+        badge.textContent = '🔓';
+        lockBtn.classList.remove('hidden');
+        if (modalEditBtn) modalEditBtn.textContent = '✎ Редактирай';
+      } else {
+        badge.textContent = '🔒';
+        lockBtn.classList.add('hidden');
+        if (modalEditBtn) modalEditBtn.textContent = '🔒 Редактирай';
+      }
+    }
+
+    function requestEditorAccess(mode = 'add', preselectPersonId = null) {
+      pendingEditorAction = { mode, personId: preselectPersonId };
+      if (isEditorUnlocked) {
+        openEditorModal(mode, preselectPersonId);
+        return;
+      }
+
+      document.getElementById('pin-error').textContent = '';
+      const pinInput = document.getElementById('pin-input');
+      pinInput.value = '';
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => pinInput.focus(), 50);
+    }
+
+    function handlePinSubmit(e) {
+      e.preventDefault();
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === EDITOR_PIN_CODE) {
+        isEditorUnlocked = true;
+        updateEditorLockUI();
+        closePinModal();
+        openEditorModal(pendingEditorAction.mode, pendingEditorAction.personId);
+      } else {
+        document.getElementById('pin-error').textContent = 'Грешен ПИН код. Опитайте отново.';
+      }
+    }
+
+    function lockEditorSession() {
+      isEditorUnlocked = false;
+      updateEditorLockUI();
+      closeEditorModal();
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closePinOnBackdrop(e) {
+      if (e.target.id === 'pin-modal') {
+        closePinModal();
+      }
+    }
+
+    function getSymbolSVG(role, sizeClass = 'w-4 h-4') {
+      switch (role) {
+        case 'male-family':
+          return `<svg class="${sizeClass} text-familyBlue fill-current shrink-0" viewBox="0 0 20 20" title="Мъж от фамилията"><polygon points="10,2 19,18 1,18"/></svg>`;
+        case 'son-in-law':
+          return `<svg class="${sizeClass} text-familyBlue stroke-current fill-white shrink-0" stroke-width="2.4" viewBox="0 0 20 20" title="Зет във фамилията"><polygon points="10,3 18,17 2,17"/></svg>`;
+        case 'female-family':
+          return `<svg class="${sizeClass} text-familyPink fill-current shrink-0" viewBox="0 0 20 20" title="Жена от фамилията"><circle cx="10" cy="10" r="7.5"/></svg>`;
+        case 'daughter-in-law':
+        default:
+          return `<svg class="${sizeClass} text-familyPink stroke-current fill-white shrink-0" stroke-width="2.4" viewBox="0 0 20 20" title="Жена, омъжена за мъж от фамилията"><circle cx="10" cy="10" r="7"/></svg>`;
+      }
+    }
+
+    function getRoleLabel(role) {
+      switch (role) {
+        case 'male-family':
+          return 'Мъж от фамилията (▲)';
+        case 'son-in-law':
+          return 'Зет във фамилията (△)';
+        case 'female-family':
+          return 'Жена от фамилията (●)';
+        case 'daughter-in-law':
+          return 'Жена, омъжена за мъж от фамилията (○)';
+        default:
+          return 'Член на фамилията';
+      }
+    }
+
+    let currentSearchQuery = '';
+    let currentBranchFilter = 'all';
+    let currentRoleFilter = 'all';
+
+    function renderPersonChip(person, isLeafNode = false) {
+      if (!person) return '';
+      const q = currentSearchQuery.trim().toLowerCase();
+      const fullText = `${person.name} ${person.dates || ''} ${person.notes || ''}`.toLowerCase();
+      const isMatch = q.length > 0 && fullText.includes(q);
+      const isLeaf = isLeafNode || person.isLeaf;
+
+      let baseClasses = isLeaf
+        ? 'bg-leafBg/90 hover:bg-leafBg border-leafBorder text-forest'
+        : 'bg-white hover:bg-parchment border-stone-200/90 text-charcoal';
+
+      if (isMatch) {
+        baseClasses = 'bg-amber-100 border-amber-500 ring-2 ring-amber-400/60 text-charcoal';
+      }
+
+      const shortNotes = person.notes && ['Б-к', 'Бс', 'Лом', 'Вд', 'Соф', 'Сф', 'Плд'].includes(person.notes)
+        ? `<span class="text-[11px] font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded-md">${escapeHTML(person.notes)}</span>`
+        : '';
+
+      return `
+        <button
+          type="button"
+          data-person-id="${person.id}"
+          onclick="openPersonModal('${person.id}')"
+          class="person-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-left transition-all shadow-2xs hover:shadow-sm cursor-pointer ${baseClasses}"
+        >
+          ${getSymbolSVG(person.role, 'w-3.5 h-3.5')}
+          <span class="font-semibold text-sm sm:text-[15px] leading-snug">${escapeHTML(person.name)}</span>
+          ${person.dates ? `<span class="text-xs font-medium text-muted bg-stone-100/90 px-1.5 py-0.5 rounded-md">${escapeHTML(person.dates)}</span>` : ''}
+          ${shortNotes}
+          ${isLeaf ? `<span class="text-xs" title="Най-младо поколение / листо">🌿</span>` : ''}
+        </button>
+      `;
+    }
+
+    function nodeMatchesFilters(node) {
+      const q = currentSearchQuery.trim().toLowerCase();
+
+      const personMatches = (p) => {
+        if (!p) return false;
+        const roleOk =
+          currentRoleFilter === 'all' ||
+          (currentRoleFilter === 'leaf' && (p.isLeaf || node.isLeaf)) ||
+          p.role === currentRoleFilter;
+
+        if (!roleOk) return false;
+        if (!q) return true;
+        const hay = `${p.name} ${p.dates || ''} ${p.notes || ''} ${node.branchName || ''}`.toLowerCase();
+        return hay.includes(q);
+      };
+
+      const selfMatch =
+        personMatches(node.primary) ||
+        (node.spouses || []).some(personMatches) ||
+        (node.relativesAtNode || []).some(personMatches);
+
+      const childMatches = (node.children || []).some(nodeMatchesFilters);
+      return selfMatch || childMatches;
+    }
+
+    function renderTreeNode(node, isRootLevel = false) {
+      if (!nodeMatchesFilters(node)) return '';
+
+      const hasChildren = node.children && node.children.length > 0;
+      const spousesHTML = (node.spouses || [])
+        .map(sp => `<span class="text-muted font-bold text-sm select-none">+</span> ${renderPersonChip(sp, false)}`)
+        .join(' ');
+
+      const childrenHTML = hasChildren
+        ? `<div class="tree-children tree-branch-container mt-2.5 space-y-2.5">
+            ${node.children.map(child => renderTreeNode(child, false)).join('')}
+           </div>`
+        : '';
+
+      return `
+        <div id="node-${node.id}" class="tree-node ${isRootLevel ? '' : 'tree-node-row'}">
+          <div class="flex flex-wrap items-center gap-2 py-1">
+            ${hasChildren ? `
+              <button
+                type="button"
+                onclick="toggleNodeChildren('${node.id}')"
+                aria-label="Свий или разгъни клона"
+                class="toggle-btn w-6 h-6 rounded-lg bg-parchmentDark hover:bg-forest hover:text-white text-charcoal flex items-center justify-center text-xs font-bold transition shrink-0 border border-stone-300"
+              >
+                −
+              </button>
+            ` : `<span class="w-2 inline-block"></span>`}
+
+            ${renderPersonChip(node.primary, node.isLeaf && !hasChildren)}
+            ${spousesHTML}
+          </div>
+          ${childrenHTML}
+        </div>
+      `;
+    }
+
+    function renderAllTreeViews() {
+      const rootContainer = document.getElementById('tree-root-render');
+      const branchesContainer = document.getElementById('branches-container');
+
+      const lautarNode = FAMILY_TREE_DATA;
+      const vasilNode = lautarNode.children[0];
+      const savchoNode = vasilNode.children[0];
+
+      rootContainer.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-amber-300/80">
+            <span class="text-xs font-semibold text-amber-900">1. Корен:</span>
+            ${renderPersonChip(lautarNode.primary)}
+            <span class="text-muted font-bold text-sm">+</span>
+            ${renderPersonChip(lautarNode.spouses[0])}
+            ${lautarNode.relativesAtNode && lautarNode.relativesAtNode[0] ? `
+              <span class="mx-2 text-stone-300 hidden sm:inline">|</span>
+              <span class="text-xs text-muted">При ствола:</span>
+              ${renderPersonChip(lautarNode.relativesAtNode[0])}
+            ` : ''}
+          </div>
+
+          <div class="tree-branch-container space-y-3">
+            <div class="tree-node-row flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-amber-300/80">
+              <span class="text-xs font-semibold text-amber-900">2. Поколение:</span>
+              ${renderPersonChip(vasilNode.primary)}
+              <span class="text-muted font-bold text-sm">+</span>
+              ${renderPersonChip(vasilNode.spouses[0])}
+            </div>
+
+            <div class="tree-branch-container">
+              <div class="tree-node-row flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border-2 border-amber-600/40">
+                <span class="text-xs font-semibold text-amber-900">3. Централна двойка:</span>
+                ${renderPersonChip(savchoNode.primary)}
+                <span class="text-muted font-bold text-sm">+</span>
+                ${renderPersonChip(savchoNode.spouses[0])}
+                <span class="text-xs font-semibold text-forest ml-auto">↓ ${savchoNode.children.length} основни клона</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const branchDescriptions = {
+        'branch-1': 'Подреден отляво надясно: Таска → Савчо Н. Савчев → Светла Савчева (Фратева) → Васил Н. Савчев',
+        'branch-2': 'Мария (1875–1925) + Христо Балабанов (Лом) — Цветко, Екатерина (Тинка), София',
+        'branch-3': 'Екатерина + Йордан Зайков (Лом) — Лазар, Цветанка, Мария, Евгени Зайков',
+        'branch-4': 'Георги Савчев Василев (1883–1949) + Дора',
+        'branch-5': 'Васил Савчев Василев (1885–1913) + Жени',
+        'branch-6': 'Севастица Савчева (1885–1971) + Георги Димитров — Екатерина, Димитър, Светослав',
+        'branch-7': 'Трифон Савчев Василев (1887–1976) + Ана — Снежинка, Никола Трифон Савчев',
+      };
+
+      let visibleBranchesHTML = '';
+      savchoNode.children.forEach(branchNode => {
+        if (currentBranchFilter !== 'all' && branchNode.branchId !== currentBranchFilter) {
+          return;
+        }
+        const treeHTML = renderTreeNode(branchNode, true);
+        if (!treeHTML) return;
+
+        visibleBranchesHTML += `
+          <article class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+            <div class="bg-parchmentDark/70 px-4 sm:px-6 py-3.5 border-b border-stone-200">
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest">${escapeHTML(branchNode.branchName)}</h2>
+              <p class="text-xs text-muted">${escapeHTML(branchDescriptions[branchNode.branchId] || '')}</p>
+            </div>
+            <div class="p-4 sm:p-6 overflow-x-auto">
+              ${treeHTML}
+            </div>
+          </article>
+        `;
+      });
+
+      if (!visibleBranchesHTML) {
+        visibleBranchesHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-10 text-center">
+            <p class="font-serif text-xl font-bold text-charcoal">Няма намерени съвпадения</p>
+            <p class="text-sm text-muted mt-1">Опитайте с друго име, година или изчистете филтрите.</p>
+            <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold">Изчисти търсенето</button>
+          </div>
+        `;
+      }
+
+      branchesContainer.innerHTML = visibleBranchesHTML;
+      document.getElementById('total-count-badge').textContent = `Общо вписани личности: ${PEOPLE_INDEX.size}`;
+    }
+
+    function renderVisualDiagram() {
+      const container = document.getElementById('diagram-render-root');
+      const lautarNode = FAMILY_TREE_DATA;
+      const vasilNode = lautarNode.children[0];
+      const savchoNode = vasilNode.children[0];
+
+      const renderDiagramSubnode = (node) => {
+        const hasChildren = node.children && node.children.length > 0;
+        const spouses = (node.spouses || [])
+          .map(sp => `<span class="text-muted font-bold text-xs">+</span> ${renderPersonChip(sp, false)}`)
+          .join(' ');
+
+        return `
+          <div class="flex flex-col items-center">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 bg-white/95 p-2 rounded-xl border border-stone-300 shadow-2xs">
+              ${renderPersonChip(node.primary, node.isLeaf && !hasChildren)}
+              ${spouses}
+            </div>
+            ${hasChildren ? `
+              <div class="w-0.5 h-5 bg-forest/40"></div>
+              <div class="flex items-start justify-center gap-3 pt-2 border-t-2 border-forest/30">
+                ${node.children.map(ch => renderDiagramSubnode(ch)).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
+      container.innerHTML = `
+        <div class="flex flex-col items-center space-y-4">
+          <div class="bg-goldBg/80 p-4 rounded-2xl border-2 border-amber-700/40 shadow-md flex flex-col items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Основен ствол</span>
+            <div class="flex items-center gap-2">
+              ${renderPersonChip(lautarNode.primary)}
+              <span class="font-bold text-muted">+</span>
+              ${renderPersonChip(lautarNode.spouses[0])}
+              ${lautarNode.relativesAtNode && lautarNode.relativesAtNode[0] ? `<span class="text-xs text-muted ml-2">(При ствола: ${escapeHTML(lautarNode.relativesAtNode[0].name)})</span>` : ''}
+            </div>
+            <div class="w-0.5 h-4 bg-amber-700/50"></div>
+            <div class="flex items-center gap-2">
+              ${renderPersonChip(vasilNode.primary)}
+              <span class="font-bold text-muted">+</span>
+              ${renderPersonChip(vasilNode.spouses[0])}
+            </div>
+            <div class="w-0.5 h-4 bg-amber-700/50"></div>
+            <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-amber-700/40">
+              ${renderPersonChip(savchoNode.primary)}
+              <span class="font-bold text-muted">+</span>
+              ${renderPersonChip(savchoNode.spouses[0])}
+            </div>
+          </div>
+
+          <div class="w-0.5 h-6 bg-forest"></div>
+
+          <div class="flex items-start gap-6 pt-4 border-t-2 border-forest">
+            ${savchoNode.children.map(branch => `
+              <div class="flex flex-col items-center bg-parchment/70 p-4 rounded-2xl border border-stone-200">
+                <div class="mb-3 px-3 py-1 rounded-full bg-forest text-white text-xs font-bold">
+                  ${escapeHTML(branch.branchName)}
+                </div>
+                ${renderDiagramSubnode(branch)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleNodeChildren(nodeId) {
+      const el = document.getElementById(`node-${nodeId}`);
+      if (!el) return;
+      const childrenBox = el.querySelector(':scope > .tree-children');
+      const btn = el.querySelector(':scope > div > .toggle-btn');
+      if (!childrenBox || !btn) return;
+
+      const isHidden = childrenBox.classList.contains('hidden');
+      if (isHidden) {
+        childrenBox.classList.remove('hidden');
+        btn.textContent = '−';
+      } else {
+        childrenBox.classList.add('hidden');
+        btn.textContent = '+';
+      }
+    }
+
+    function expandAllNodes() {
+      document.querySelectorAll('.tree-children').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('.toggle-btn').forEach(btn => (btn.textContent = '−'));
+    }
+
+    function collapseAllNodes() {
+      document.querySelectorAll('.tree-children').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.toggle-btn').forEach(btn => (btn.textContent = '+'));
+    }
+
+    function switchView(mode) {
+      const treeView = document.getElementById('view-tree');
+      const diagramView = document.getElementById('view-diagram');
+      const btnTree = document.getElementById('btn-view-tree');
+      const btnDiagram = document.getElementById('btn-view-diagram');
+      const expandControls = document.getElementById('tree-expand-controls');
+
+      if (mode === 'tree') {
+        treeView.classList.remove('hidden');
+        diagramView.classList.add('hidden');
+        expandControls.classList.remove('hidden');
+        btnTree.classList.add('bg-forest', 'text-white', 'shadow-sm');
+        btnTree.classList.remove('text-charcoal');
+        btnDiagram.classList.remove('bg-forest', 'text-white', 'shadow-sm');
+        btnDiagram.classList.add('text-charcoal');
+      } else {
+        treeView.classList.add('hidden');
+        diagramView.classList.remove('hidden');
+        expandControls.classList.add('hidden');
+        btnDiagram.classList.add('bg-forest', 'text-white', 'shadow-sm');
+        btnDiagram.classList.remove('text-charcoal');
+        btnTree.classList.remove('bg-forest', 'text-white', 'shadow-sm');
+        btnTree.classList.add('text-charcoal');
+        renderVisualDiagram();
+      }
+    }
+
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', (e) => {
+      currentSearchQuery = e.target.value;
+      document.getElementById('clear-search').classList.toggle('hidden', !currentSearchQuery);
+      applyFilters();
+    });
+
+    function clearSearch() {
+      currentSearchQuery = '';
+      currentBranchFilter = 'all';
+      currentRoleFilter = 'all';
+      searchInput.value = '';
+      document.getElementById('branch-filter').value = 'all';
+      document.getElementById('role-filter').value = 'all';
+      document.getElementById('clear-search').classList.add('hidden');
+      document.getElementById('search-status').classList.add('hidden');
+      renderAllTreeViews();
+    }
+
+    function applyFilters() {
+      currentBranchFilter = document.getElementById('branch-filter').value;
+      currentRoleFilter = document.getElementById('role-filter').value;
+      renderAllTreeViews();
+
+      const statusBox = document.getElementById('search-status');
+      const statusText = document.getElementById('search-status-text');
+      const q = currentSearchQuery.trim().toLowerCase();
+
+      if (q || currentBranchFilter !== 'all' || currentRoleFilter !== 'all') {
+        let count = 0;
+        PEOPLE_INDEX.forEach(p => {
+          const branchOk = currentBranchFilter === 'all' || p.branchId === currentBranchFilter || p.branchId === 'root';
+          const roleOk =
+            currentRoleFilter === 'all' ||
+            (currentRoleFilter === 'leaf' && p.isLeaf) ||
+            p.role === currentRoleFilter;
+          const textOk = !q || `${p.name} ${p.dates || ''} ${p.notes || ''}`.toLowerCase().includes(q);
+          if (branchOk && roleOk && textOk) count++;
+        });
+        statusText.textContent = `Намерени записи: ${count}`;
+        statusBox.classList.remove('hidden');
+      } else {
+        statusBox.classList.add('hidden');
+      }
+    }
+
+    function openPersonModal(personId) {
+      const person = PEOPLE_INDEX.get(personId);
+      if (!person) return;
+
+      document.getElementById('modal-branch-tag').textContent = person.branchName || 'Родословно дърво Савчеви';
+      document.getElementById('modal-title').textContent = person.name;
+      document.getElementById('modal-dates').textContent = person.dates ? `Години / Дата: ${person.dates}` : 'Няма вписани години в схемата';
+      document.getElementById('modal-symbol-icon').innerHTML = getSymbolSVG(person.role, 'w-7 h-7');
+      document.getElementById('modal-role-text').textContent = getRoleLabel(person.role);
+
+      const notesBox = document.getElementById('modal-notes-box');
+      if (person.notes) {
+        const expandedNote = NOTE_GLOSSARY[person.notes] || person.notes;
+        document.getElementById('modal-notes').textContent = expandedNote;
+        notesBox.classList.remove('hidden');
+      } else {
+        notesBox.classList.add('hidden');
+      }
+
+      const spousesBox = document.getElementById('modal-spouses-box');
+      if (person.spouses && person.spouses.length > 0) {
+        document.getElementById('modal-spouses').innerHTML = person.spouses
+          .map(sp => renderPersonChip(sp, false))
+          .join(' ');
+        spousesBox.classList.remove('hidden');
+      } else {
+        spousesBox.classList.add('hidden');
+      }
+
+      const parentsBox = document.getElementById('modal-parents-box');
+      if (person.parents && person.parents.length > 0) {
+        document.getElementById('modal-parents').innerHTML = person.parents
+          .map(par => renderPersonChip(par, false))
+          .join(' ');
+        parentsBox.classList.remove('hidden');
+      } else {
+        parentsBox.classList.add('hidden');
+      }
+
+      const childrenBox = document.getElementById('modal-children-box');
+      if (person.children && person.children.length > 0) {
+        document.getElementById('modal-children').innerHTML = person.children
+          .map(ch => renderPersonChip(ch, false))
+          .join(' ');
+        childrenBox.classList.remove('hidden');
+      } else {
+        childrenBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-locate-btn').onclick = () => {
+        closeModal();
+        switchView('tree');
+        clearSearch();
+        setTimeout(() => {
+          const targetChip = document.querySelector(`[data-person-id="${personId}"]`);
+          if (targetChip) {
+            targetChip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetChip.classList.add('ring-4', 'ring-forest/40', 'bg-amber-100');
+            setTimeout(() => {
+              targetChip.classList.remove('ring-4', 'ring-forest/40', 'bg-amber-100');
+            }, 2500);
+          }
+        }, 100);
+      };
+
+      document.getElementById('modal-edit-btn').onclick = () => {
+        closeModal();
+        requestEditorAccess('edit', personId);
+      };
+
+      const modal = document.getElementById('person-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('person-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'person-modal') {
+        closeModal();
+      }
+    }
+
+    // --- Редактор и експорт в кода ---
+    function populateEditorSelects(selectedPersonId = null) {
+      const targetNodeSelect = document.getElementById('add-target-node');
+      targetNodeSelect.innerHTML = TREE_NODES_LIST.map(n => {
+        const label = `${n.primary ? n.primary.name : n.id} (${n.branchName || 'Ствол'})`;
+        return `<option value="${n.id}">${escapeHTML(label)}</option>`;
+      }).join('');
+
+      const editPersonSelect = document.getElementById('edit-person-select');
+      const peopleArray = Array.from(PEOPLE_INDEX.values());
+      editPersonSelect.innerHTML = peopleArray.map(p => {
+        const extra = p.dates ? ` [${p.dates}]` : '';
+        return `<option value="${p.id}">${escapeHTML(p.name + extra)} — ${escapeHTML(p.branchName || '')}</option>`;
+      }).join('');
+
+      const chosenId = selectedPersonId || (peopleArray[0] && peopleArray[0].id);
+      if (chosenId) {
+        editPersonSelect.value = chosenId;
+        loadPersonIntoEditForm(chosenId);
+      }
+    }
+
+    function openEditorModal(mode = 'add', preselectPersonId = null) {
+      if (!isEditorUnlocked) {
+        requestEditorAccess(mode, preselectPersonId);
+        return;
+      }
+      document.getElementById('editor-feedback').textContent = '';
+      populateEditorSelects(preselectPersonId);
+      setEditorMode(mode);
+      const modal = document.getElementById('editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById('editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeEditorOnBackdrop(e) {
+      if (e.target.id === 'editor-modal') {
+        closeEditorModal();
+      }
+    }
+
+    function setEditorMode(mode) {
+      const tabAdd = document.getElementById('tab-editor-add');
+      const tabEdit = document.getElementById('tab-editor-edit');
+      const addPanel = document.getElementById('editor-add-panel');
+      const editPanel = document.getElementById('editor-edit-panel');
+
+      if (mode === 'add') {
+        tabAdd.classList.add('bg-forest', 'text-white');
+        tabAdd.classList.remove('text-charcoal');
+        tabEdit.classList.remove('bg-forest', 'text-white');
+        tabEdit.classList.add('text-charcoal');
+        addPanel.classList.remove('hidden');
+        editPanel.classList.add('hidden');
+      } else {
+        tabEdit.classList.add('bg-forest', 'text-white');
+        tabEdit.classList.remove('text-charcoal');
+        tabAdd.classList.remove('bg-forest', 'text-white');
+        tabAdd.classList.add('text-charcoal');
+        editPanel.classList.remove('hidden');
+        addPanel.classList.add('hidden');
+      }
+    }
+
+    function toggleParentSelect() {
+      document.getElementById('add-target-node-wrap').classList.remove('hidden');
+    }
+
+    function findNodeById(node, targetId) {
+      if (!node) return null;
+      if (node.id === targetId) return node;
+      for (const ch of (node.children || [])) {
+        const found = findNodeById(ch, targetId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function makeSlugId(prefix, text) {
+      const clean = (text || 'entry')
+        .toLowerCase()
+        .replace(/[^a-zа-я0-9]+/gi, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 24);
+      return `${prefix}-${clean || 'item'}-${Date.now().toString().slice(-4)}`;
+    }
+
+    function handleAddPerson() {
+      const nameInput = document.getElementById('add-name');
+      const name = nameInput.value.trim();
+      if (!name) {
+        document.getElementById('editor-feedback').textContent = 'Моля, въведете име.';
+        return;
+      }
+
+      const relType = document.getElementById('add-relation-type').value;
+      const targetNodeId = document.getElementById('add-target-node').value;
+      const targetNode = findNodeById(FAMILY_TREE_DATA, targetNodeId);
+      if (!targetNode) return;
+
+      const dates = document.getElementById('add-dates').value.trim();
+      const role = document.getElementById('add-role').value;
+      const notes = document.getElementById('add-notes').value.trim();
+      const isLeaf = document.getElementById('add-is-leaf').checked;
+
+      const personObj = {
+        id: makeSlugId('p', name),
+        name,
+        dates,
+        role,
+        notes: isLeaf && !notes ? 'Листо' : notes,
+        ...(isLeaf ? { isLeaf: true } : {}),
+      };
+
+      if (relType === 'spouse') {
+        targetNode.spouses = targetNode.spouses || [];
+        targetNode.spouses.push(personObj);
+      } else {
+        targetNode.children = targetNode.children || [];
+        targetNode.children.push({
+          id: makeSlugId('n', name),
+          branchId: targetNode.branchId,
+          branchName: targetNode.branchName,
+          ...(isLeaf ? { isLeaf: true } : {}),
+          primary: personObj,
+        });
+      }
+
+      nameInput.value = '';
+      document.getElementById('add-dates').value = '';
+      document.getElementById('add-notes').value = '';
+      document.getElementById('add-is-leaf').checked = false;
+
+      rebuildIndexes();
+      renderAllTreeViews();
+      populateEditorSelects(personObj.id);
+      document.getElementById('editor-feedback').textContent = `Добавено: "${name}". Можеш да копираш новия код от полето по-долу.`;
+    }
+
+    function loadPersonIntoEditForm(personId) {
+      const person = PEOPLE_INDEX.get(personId);
+      if (!person) return;
+      document.getElementById('edit-name').value = person.name || '';
+      document.getElementById('edit-dates').value = person.dates || '';
+      document.getElementById('edit-role').value = person.role || 'male-family';
+      document.getElementById('edit-notes').value = person.notes || '';
+      document.getElementById('edit-is-leaf').checked = Boolean(person.isLeaf);
+    }
+
+    function updatePersonInTree(node, personId, patch) {
+      if (!node) return false;
+      if (node.primary && node.primary.id === personId) {
+        Object.assign(node.primary, patch);
+        if (patch.isLeaf) node.isLeaf = true;
+        return true;
+      }
+      if (Array.isArray(node.spouses)) {
+        const sp = node.spouses.find(s => s.id === personId);
+        if (sp) {
+          Object.assign(sp, patch);
+          return true;
+        }
+      }
+      if (Array.isArray(node.relativesAtNode)) {
+        const rel = node.relativesAtNode.find(r => r.id === personId);
+        if (rel) {
+          Object.assign(rel, patch);
+          return true;
+        }
+      }
+      for (const ch of (node.children || [])) {
+        if (updatePersonInTree(ch, personId, patch)) return true;
+      }
+      return false;
+    }
+
+    function handleSaveEditPerson() {
+      const personId = document.getElementById('edit-person-select').value;
+      const name = document.getElementById('edit-name').value.trim();
+      if (!personId || !name) {
+        document.getElementById('editor-feedback').textContent = 'Името не може да бъде празно.';
+        return;
+      }
+
+      const patch = {
+        name,
+        dates: document.getElementById('edit-dates').value.trim(),
+        role: document.getElementById('edit-role').value,
+        notes: document.getElementById('edit-notes').value.trim(),
+        isLeaf: document.getElementById('edit-is-leaf').checked,
+      };
+
+      updatePersonInTree(FAMILY_TREE_DATA, personId, patch);
+      rebuildIndexes();
+      renderAllTreeViews();
+      populateEditorSelects(personId);
+      document.getElementById('editor-feedback').textContent = `Запазена редакция за "${name}". Новият код е готов по-долу.`;
+    }
+
+    function getTreeDataSnippet() {
+      return `const FAMILY_TREE_DATA = ${JSON.stringify(FAMILY_TREE_DATA, null, 2)};`;
+    }
+
+    function updateCodeExportArea() {
+      const area = document.getElementById('code-export-area');
+      if (area) {
+        area.value = getTreeDataSnippet();
+      }
+    }
+
+    function copyTreeDataCode() {
+      const snippet = getTreeDataSnippet();
+      navigator.clipboard?.writeText(snippet).then(() => {
+        document.getElementById('editor-feedback').textContent = 'JS кодът (FAMILY_TREE_DATA) е копиран в клипборда.';
+      }).catch(() => {
+        const area = document.getElementById('code-export-area');
+        area.select();
+        document.execCommand('copy');
+        document.getElementById('editor-feedback').textContent = 'JS кодът е маркиран и копиран.';
+      });
+    }
+
+    function downloadUpdatedHTML() {
+      const currentHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedData = `const FAMILY_TREE_DATA = ${JSON.stringify(FAMILY_TREE_DATA, null, 2)};`;
+      const updatedHTML = currentHTML.replace(
+        /const FAMILY_TREE_DATA = [\s\S]*?;\s*const PEOPLE_INDEX/,
+        `${serializedData}\n\n    const PEOPLE_INDEX`
+      );
+      const blob = new Blob([updatedHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rodoslovno-darvo-savchevi.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('editor-feedback').textContent = 'Изтеглен е новият файл rodoslovno-darvo-savchevi.html.';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closePinModal();
+        closeEditorModal();
+      }
+    });
+
+    let panX = 20;
+    let panY = 20;
+    let scale = 0.65;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const viewport = document.getElementById('canvas-viewport');
+    const transformLayer = document.getElementById('canvas-transform-layer');
+
+    function updateCanvasTransform() {
+      transformLayer.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      document.getElementById('zoom-level-label').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function zoomCanvas(delta) {
+      scale = Math.min(Math.max(0.25, scale + delta), 2.0);
+      updateCanvasTransform();
+    }
+
+    function resetCanvasView() {
+      panX = 20;
+      panY = 20;
+      scale = 0.65;
+      updateCanvasTransform();
+    }
+
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button')) return;
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      updateCanvasTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      zoomCanvas(delta);
+    }, { passive: false });
+
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.target.closest('button')) return;
+      if (e.touches.length === 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX - panX;
+        startY = e.touches[0].clientY - panY;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      panX = e.touches[0].clientX - startX;
+      panY = e.touches[0].clientY - startY;
+      updateCanvasTransform();
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    updateEditorLockUI();
+    rebuildIndexes();
+    renderAllTreeViews();
+    updateCanvasTransform();
+  </script>
+</body>
+</html>
